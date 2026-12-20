@@ -46,6 +46,14 @@ Fill `media.json` (reference: `docs/MEDIA-JSON.md`): `app`, `theme` colours, `de
 Layout: `framed` (default: headline + device frame) or, common for **games**, `fullscreen` (the clean
 in-game screen fills the image, caption panel at the bottom; no buttons/HUD in the capture). Offer both
 and mix them per slide (`"layout": "fullscreen"` on 1–2 slides) if the user likes.
+Style: `"style"` picks a ready-made look — `bold` (default), `sticker` (sentence case, line 2 on a box;
+most apps), `outline` (outlined headline; bright backgrounds), `game` (fullscreen). Ask the user which fits
+their app; see `docs/STYLES.md`.
+Headline style (framed): upper-case, left-aligned and sized per slide by default. For one size across a
+locale use `"headline_uniform": true` (the longest line sets it; keep long-language captions short). Other
+keys: `headline_upper`, `headline_align: "center"`, `theme.accent_box` (line 2 on a coloured sticker box),
+`theme.headline_outline` (thick outline for light backgrounds), `device_gap` / `device_top`. Reference:
+`docs/MEDIA-JSON.md` → "Headline style".
 
 ## 3. Capture clean screens
 

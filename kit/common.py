@@ -69,6 +69,33 @@ def url(path):
     return 'file://' + ('' if p.startswith('/') else '/') + p
 
 
+# Ready-made looks: `"style": "<name>"` in media.json. Every key can still be set on its own
+# (yours win), so a style is a starting point, not a lock. Reference: docs/STYLES.md.
+STYLES = {
+    # Upper-case two-line headline on your brand gradient, caption pill (the classic store look).
+    'bold': {},
+    # Sentence-case headline, line 2 on a coloured sticker box, centred, one size per language,
+    # light background. Suits most apps: productivity, finance, health, education, lifestyle.
+    'sticker': {
+        'headline_upper': False, 'headline_align': 'center', 'headline_uniform': True, 'headline_max': 600,
+        'headline_stretch': '100%', 'headline_weight': 800, 'device_gap': 70,
+        'theme': {'top': '#fbfaf7', 'mid': '#f1ede4', 'bottom': '#e4ddcf', 'glow': 'rgba(255,255,255,0)',
+                  'headline': '#1d1d1f', 'accent': '#ffffff', 'accent_box': '#1d1d1f', 'shadow': 'rgba(0,0,0,0)',
+                  'confetti': ['#ffffff'], 'sparks': False},
+    },
+    # Upper-case headline with a thick outline and drop shadow, readable on bright or busy backgrounds.
+    'outline': {
+        'headline_uniform': True, 'headline_max': 600, 'headline_align': 'center',
+        'headline_stretch': '78%', 'device_gap': 70,
+        'theme': {'top': '#ffe27a', 'mid': '#ffcf3f', 'bottom': '#f6b21f', 'glow': 'rgba(255,255,255,.3)',
+                  'headline': '#ffffff', 'accent': '#ffffff', 'headline_outline': '#3b2412', 'shadow': 'rgba(0,0,0,0)',
+                  'sparks': False},
+    },
+    # Games: the in-game capture fills the image, a bold arched caption sits on a domed panel.
+    'game': {'layout': 'fullscreen'},
+}
+
+
 def load_config(path):
     """Reads <project>/media.json; every relative path in it is relative to that file."""
     path = os.path.abspath(path)
@@ -78,7 +105,14 @@ def load_config(path):
         raise SystemExit(f'not found: {path} (create a project with `python3 kit.py init <folder>`)')
     cfg = json.load(open(path, encoding='utf-8'))
     cfg['_dir'] = os.path.dirname(path)
+    style = STYLES.get(cfg.get('style', 'bold'))
+    if style is None:
+        raise SystemExit(f"unknown style {cfg['style']!r} (choose: {', '.join(STYLES)})")
+    for key, value in style.items():
+        if key != 'theme':
+            cfg.setdefault(key, value)
     theme = dict(DEFAULT_THEME)
+    theme.update(style.get('theme', {}))
     theme.update(cfg.get('theme', {}))
     cfg['theme'] = theme
     return cfg
@@ -117,6 +151,21 @@ def render_html(html, out, w, h, budget_ms=5000, transparent=False):
         shutil.rmtree(work, ignore_errors=True)
     if not transparent:
         flatten_png(out)
+
+
+def dump_dom(html, w, h, budget_ms=4000):
+    """Runs an HTML string in headless Chrome (its scripts included) and returns the resulting DOM."""
+    work = tempfile.mkdtemp(prefix='smk_')
+    try:
+        page = os.path.join(work, 'page.html')
+        open(page, 'w', encoding='utf-8').write(html)
+        r = subprocess.run([chrome(), '--headless=new', f'--user-data-dir={work}/profile', '--hide-scrollbars',
+                            '--force-device-scale-factor=1', f'--window-size={w},{h}',
+                            f'--virtual-time-budget={budget_ms}', '--allow-file-access-from-files',
+                            '--dump-dom', url(page)], check=True, capture_output=True, text=True)
+        return r.stdout
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
 
 
 def flatten_png(path):

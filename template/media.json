@@ -4,6 +4,8 @@
     "name": "My App",
     "bundle_id": "com.example.myapp"
   },
+  "style": "bold",
+  "_style_help": "Ready-made look: bold (default), sticker (most apps), outline (bright backgrounds), game (fullscreen). See docs/STYLES.md in store-media-kit.",
   "theme": {
     "top": "#2462e6",
     "mid": "#1a4cc4",

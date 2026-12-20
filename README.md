@@ -13,7 +13,7 @@ in every language, from one small config file. Built to be driven by your AI ass
 ![Languages](https://img.shields.io/badge/languages-40%2B%20incl.%20CJK%20%26%20RTL-ff9f0a)
 ![AI ready](https://img.shields.io/badge/AI%20ready-Claude%20%C2%B7%20ChatGPT%20%C2%B7%20Gemini%20%C2%B7%20Cursor-a25cff)
 
-[Quick start](#quick-start) · [Use it with AI](#the-easy-way-let-your-ai-do-it) · [Examples](#examples) ·
+[Quick start](#quick-start) · [Styles](#styles-for-every-kind-of-app) · [Use it with AI](#the-easy-way-let-your-ai-do-it) · [Examples](#examples) ·
 [Prompts](docs/PROMPTS.md) · [Config reference](docs/MEDIA-JSON.md) · [Store specs](docs/STORE-SPECS.md) · [Türkçe](README.tr.md)
 
 </div>
@@ -24,23 +24,40 @@ in every language, from one small config file. Built to be driven by your AI ass
 
 | Output | Sizes | Store |
 | --- | --- | --- |
-| Screenshots in two styles: **framed** (keyword headline + your app in a device frame + caption) or **fullscreen** (the in-game screen fills the image, bold caption panel at the bottom — the classic game look) | iPhone 6.9" **1320×2868** · iPad 13" **2064×2752** | App Store |
+| Screenshots in four ready-made [styles](docs/STYLES.md): **bold**, **sticker** and **outline** (headline + your app in a device frame) for any app, **game** (the in-game screen fills the image) | iPhone 6.9" **1320×2868** · iPad 13" **2064×2752** | App Store |
 | The same screenshots for Android | phone **1080×1920** · 7" tablet **1200×1920** · 10" tablet **1600×2560** | Google Play |
 | Product page header (logo on your brand background) | **5244×2950** · **3840×1646** | App Store |
 | Feature graphic | **1024×500** | Google Play |
 | Preview video: title → real app shots with tap ripples → logo end card, music fade | **886×1920** (App Preview) · **1080×1920** (Play / YouTube) | both |
 | Upload + verification scripts (fastlane / App Store Connect) | — | both |
 
-- Works for **games and non-game apps** alike. Your app's real captures, no mock-ups.
-- **Every language**: headlines shrink to fit, Turkish `İ` and German `ß` uppercase correctly, Japanese,
+- For **any kind of app**: productivity, finance, health, education, shopping, social, utilities, and games.
+  Your app's real captures, no mock-ups.
+- **Every language**: one headline size per language (optional), headlines shrink to fit, Turkish `İ` and German `ß` uppercase correctly, Japanese,
   Korean, Chinese, Thai, Hindi, Arabic and Hebrew get proper fonts, right-to-left layouts flip.
 - **Store-safe captures**: the system status bar (clock, battery, signal) is removed automatically.
 - One `media.json` per app. Re-render everything after a caption change in seconds.
 - Plain Python + headless Chrome for images, [Remotion](https://www.remotion.dev) for video. No accounts, no cloud.
 
+## Styles for every kind of app
+
+One line in `media.json` (`"style": "sticker"`) picks a ready-made look; add your brand colours and you're done.
+Every key a style sets can still be changed on its own.
+
+<img src="docs/images/styles.jpg" alt="The four styles: bold, sticker, outline and game" width="100%">
+
+| Style | Good for |
+| --- | --- |
+| `bold` (default) | apps with a strong brand colour; the classic store look |
+| `sticker` | most apps: productivity, finance, health, education, lifestyle, utilities |
+| `outline` | bright, busy or photo backgrounds; kids and casual apps |
+| `game` | games: the in-game screen fills the image |
+
+More: **[docs/STYLES.md](docs/STYLES.md)**.
+
 ## Examples
 
-Two fictional demo apps ship in [`examples/`](examples) — a habit tracker and a tile puzzle game — so
+Two fictional demo apps ship in [`examples/`](examples) — a habit tracker (a regular app) and a tile puzzle game — so
 you can try the whole pipeline before touching your own app.
 
 <img src="docs/images/examples.jpg" alt="Example screenshots for a habit tracker and a puzzle game" width="100%">

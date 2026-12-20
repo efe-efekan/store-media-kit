@@ -83,6 +83,44 @@ Per slide: `caption_slant`, `caption_arc`, `caption_tilt`, `focus_y`.
 `fs_decos` (per slide) = decorations for this layout. Captions come from the same `line1` / `line2`
 (the pill is not used).
 
+### style
+
+`"style"` (top level): a ready-made look — `bold` (default), `sticker`, `outline` or `game`. It fills in the
+keys below (and some `theme` colours); anything you set yourself wins. See [STYLES.md](STYLES.md).
+
+### Headline style (framed layout)
+
+By default the framed headline is two upper-case lines (line 1 `theme.headline`, line 2 `theme.accent`),
+left-aligned, each slide sized to fit on its own. These keys change that:
+
+| Key | Where | Meaning |
+| --- | --- | --- |
+| `headline_upper` | top level | `false` keeps the caption's own case ("Build your / café chain.") instead of upper case |
+| `headline_align` | top level | `"center"` centres both lines (and the box below) |
+| `headline_uniform` | top level | `true`: every slide of a locale gets **one** headline size, the largest that fits the longest line. Measured in Chrome with the locale's own fonts, so it works for CJK, Thai, Hindi, Arabic and Hebrew too. `kit.py shots` prints it (`tr: headline size 176`). |
+| `headline_max` | top level | upper limit for the size in design px (default 360). With `headline_uniform`, set it high (e.g. 600) so the text grows as far as the width allows. |
+| `headline_height` | top level or per slide | height of the headline area in design px (default 620) |
+| `size` | caption (`texts/<locale>.json`) | fixed headline size for that slide in design px; it still shrinks if a line would not fit |
+| `device_gap` | top level | gap between the headline and the device in design px (default 46); the device follows the headline's real height |
+| `device_top` | top level | pins the device top in design px instead (the headline then only fills the space above it) |
+| `theme.accent_box` | theme | a colour: line 2 sits on a rounded, slightly turned box of that colour, like a highlighter sticker (text colour stays `theme.accent`, so usually `#ffffff`) |
+| `theme.accent_box_turn` | theme | the box's turn in degrees (default `-2`) |
+| `theme.headline_outline` | theme | a colour: thick outline plus deep drop shadow around the letters, for light or busy backgrounds |
+| `theme.headline_outline_w`, `theme.headline_drop` | theme | outline width and drop-shadow depth in design px (default 14 / 14) |
+
+A light, sticker-style set (sentence case, centred, one size per locale, a linear background):
+
+```json
+"theme": { "top": "#fffaf0", "mid": "#ffe9a8", "bottom": "#ffc53d", "glow": "rgba(255,255,255,0)",
+           "headline": "#3b1d0c", "accent": "#ffffff", "accent_box": "#5a2a12", "shadow": "rgba(0,0,0,0)",
+           "confetti": ["#ffffff"], "sparks": false },
+"headline_upper": false, "headline_align": "center", "headline_uniform": true, "headline_max": 600,
+"headline_right": 64, "headline_stretch": "100%", "headline_weight": 800, "device_gap": 70
+```
+
+Keep captions short in long languages (German, Finnish, Hungarian…): with `headline_uniform` the longest
+line of a locale sets the size of all its slides, so one long line makes every headline smaller.
+
 ### frame_png (optional)
 
 Use your own device bezel instead of the drawn frame:

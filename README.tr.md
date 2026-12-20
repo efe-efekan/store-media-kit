@@ -17,18 +17,34 @@ Google Play, her dilde, tek bir ayar dosyasından. Yapay zeka asistanınızla ku
 
 | Çıktı | Ölçü | Mağaza |
 | --- | --- | --- |
-| İki stil: **çerçeveli** (anahtar kelimeli başlık + cihaz çerçevesinde uygulama + alt yazı) ya da **tam ekran** (oyun içi ekran tüm görseli kaplar, altta kalın yazılı panel — klasik oyun görünümü) | iPhone 6.9" **1320×2868** · iPad 13" **2064×2752** | App Store |
+| Dört hazır [stil](docs/STYLES.md): her uygulama için **bold**, **sticker** ve **outline** (başlık + cihaz çerçevesinde uygulama), oyunlar için **game** (oyun içi ekran tüm görseli kaplar) | iPhone 6.9" **1320×2868** · iPad 13" **2064×2752** | App Store |
 | Aynı görseller Android için | telefon **1080×1920** · 7" tablet **1200×1920** · 10" tablet **1600×2560** | Google Play |
 | Ürün sayfası header'ı (marka zemininde logo) | **5244×2950** · **3840×1646** | App Store |
 | Öne çıkan görsel (feature graphic) | **1024×500** | Google Play |
 | Tanıtım videosu: başlık → dokunma halkalı gerçek kullanım → logolu bitiş, müzik kısılarak | **886×1920** · **1080×1920** | ikisi de |
 | Yükleme ve doğrulama script'leri (fastlane / App Store Connect) | — | ikisi de |
 
-- **Oyunlar ve oyun dışı uygulamalar** için. Uygulamanın gerçek ekranları kullanılır, sahte tasarım yok.
-- **Her dil**: başlıklar kutuya sığacak şekilde küçülür; Türkçe `İ` doğru büyür; Japonca, Korece, Çince,
+- **Her tür uygulama** için: verimlilik, finans, sağlık, eğitim, alışveriş, sosyal, araçlar ve oyunlar. Uygulamanın gerçek ekranları kullanılır, sahte tasarım yok.
+- **Her dil**: istenirse bir dildeki bütün başlıklar aynı boyda; başlıklar kutuya sığacak şekilde küçülür; Türkçe `İ` doğru büyür; Japonca, Korece, Çince,
   Tayca, Hintçe, Arapça ve İbranice için doğru fontlar gelir; sağdan sola dillerde düzen aynalanır.
 - **Durum çubuğu otomatik kaldırılır**: saat, pil ve sinyal mağaza görsellerinde görünmez.
 - Uygulama başına tek `media.json`. Bir yazı değişince her şeyi saniyeler içinde yeniden üretirsiniz.
+
+## Her uygulamaya uygun stiller
+
+`media.json`'a tek satır (`"style": "sticker"`) hazır bir görünüm seçer; marka renklerinizi ekleyin, bitti.
+Stilin ayarladığı her şeyi yine tek tek değiştirebilirsiniz.
+
+<img src="docs/images/styles.jpg" alt="Dört stil: bold, sticker, outline ve game" width="100%">
+
+| Stil | Uygun olduğu |
+| --- | --- |
+| `bold` (varsayılan) | güçlü marka rengi olan uygulamalar; klasik mağaza görünümü |
+| `sticker` | çoğu uygulama: verimlilik, finans, sağlık, eğitim, yaşam tarzı, araçlar |
+| `outline` | parlak, kalabalık ya da fotoğraflı zeminler; çocuk ve casual uygulamalar |
+| `game` | oyunlar: oyun içi ekran tüm görseli kaplar |
+
+Ayrıntı: **[docs/STYLES.md](docs/STYLES.md)**.
 
 ## En kolay yol: yapay zekaya yaptırın
 

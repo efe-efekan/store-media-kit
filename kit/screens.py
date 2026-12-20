@@ -100,6 +100,11 @@ def raw_capture(cfg, locale, device, n, slide):
     raise SystemExit(f'missing capture: {os.path.join(raw, locale, name)} (or {cfg.get("fallback_locale", "en")})')
 
 
+# Display faces whose files have no dotted capital I (U+0130); İ is drawn as I plus the font's own dot.
+NO_IDOT_FONTS = {'TitanOne'}
+IDOT_TOP = -0.04  # where the drawn dot sits above the I (em from the letter box top)
+
+
 def page_fullscreen(cfg, locale, device, n, slide, text):
     """"fullscreen" layout (common for games): the in-game capture fills the whole canvas, no device
     frame, and a rounded brand panel at the bottom carries a two-line caption in a bold rounded font
@@ -149,6 +154,11 @@ html,body{{margin:0;width:{W}px;height:{H}px;overflow:hidden;background:{bottom}
 .t b{{display:inline-block;font-weight:inherit;white-space:pre;padding:0 .08em;margin:0 -.08em}}
 .t1 .f b{{background:linear-gradient(180deg,#fff7c2 0%,{gold_a} 42%,{gold_b} 100%);-webkit-background-clip:text;background-clip:text;color:transparent}}
 .t2 .f{{color:{line2}}}
+.t b.idot{{position:relative}}
+.t b.idot::after{{content:'';position:absolute;left:50%;top:{IDOT_TOP}em;width:.2em;height:.2em;margin-left:-.1em;border-radius:50%}}
+.t .o b.idot::after{{background:{ink};box-shadow:0 0 0 {11*k:.0f}px {ink},0 {14*k:.0f}px 0 {11*k:.0f}px {ink}}}
+.t1 .f b.idot::after{{background:#fff7c2}}
+.t2 .f b.idot::after{{background:{line2}}}
 .cap{{display:flex;flex-direction:column;align-items:center;transform:rotate({tilt}deg) skewX({slant}deg)}}
 </style></head><body>
 <img class="shot" src="{url(shot)}">
@@ -162,13 +172,20 @@ html,body{{margin:0;width:{W}px;height:{H}px;overflow:hidden;background:{bottom}
   const l1 = document.getElementById('l1'), l2 = document.getElementById('l2');
   // One <b> per letter (same in the outline and the fill layer) so each line can bow upwards.
   const ARC = {arc};
+  const NO_IDOT = {'true' if fs.get('font', 'TitanOne') in NO_IDOT_FONTS else 'false'};
   // Scripts that join letters (Devanagari, Thai, Arabic… — any combining mark) stay one piece:
   // splitting them breaks the shaping (dotted circles), so those lines are slanted but not bowed.
   const split = (el) => el.querySelectorAll('.o, .f').forEach((layer) => {{
     const text = layer.textContent;
-    const chars = /[\p{{M}}\u0600-\u06FF\u0590-\u05FF]/u.test(text) ? [text] : [...text];
+    const chars = /[\\p{{M}}\u0600-\u06FF\u0590-\u05FF]/u.test(text) ? [text] : [...text];
     layer.textContent = '';
-    chars.forEach((c) => {{ const b = document.createElement('b'); b.textContent = c; layer.appendChild(b); }});
+    chars.forEach((c) => {{
+      const b = document.createElement('b');
+      // Fonts without a dotted capital I (Turkish/Azerbaijani İ): draw the font's own I and put the
+      // font's own full stop over it, so the letter keeps the same weight, outline and fill.
+      if (c === 'İ' && NO_IDOT) {{ b.textContent = 'I'; b.className = 'idot'; }} else b.textContent = c;
+      layer.appendChild(b);
+    }});
   }});
   const bow = (el, size) => {{
     if (!ARC) return;
@@ -190,6 +207,32 @@ html,body{{margin:0;width:{W}px;height:{H}px;overflow:hidden;background:{bottom}
   bow(l1, s); bow(l2, s);
 }})();
 </script></body></html>'''
+
+
+def headline_box_css(th, k, center=False, rtl=False):
+    """`theme.accent_box` (a colour): the second headline line sits on a rounded, slightly turned
+    box of that colour (text colour = `accent`), like a highlighter sticker."""
+    box = th.get('accent_box')
+    if not box:
+        return ''
+    turn = th.get('accent_box_turn', -2)
+    return (f".hl .l2{{display:inline-block;align-self:{'center' if center else 'flex-start'};background:{box};padding:.02em .22em .1em;margin-top:.12em;"
+            f"border-radius:.16em;transform:rotate({turn}deg);transform-origin:{'50%' if center else ('100%' if rtl else '0')} 50%;"
+            f"box-shadow:0 {12*k:.0f}px {28*k:.0f}px rgba(0,0,0,.22)}}")
+
+
+def headline_shadow(th, k):
+    """Headline shadow (and outline). With `theme.headline_outline` (a colour) the letters get a solid
+    outline `headline_outline_w` design px wide and a deep drop shadow, so they stay readable on light
+    backgrounds; lines are spaced so one line's outline never covers the other."""
+    oc = th.get('headline_outline')
+    if not oc:
+        return f"0 {8*k:.0f}px 0 {th['shadow']}"
+    w = th.get('headline_outline_w', 14) * k
+    drop = th.get('headline_drop', 14) * k
+    return (f"0 {drop:.1f}px 0 {oc}, 0 {drop + 10*k:.1f}px {24*k:.0f}px rgba(0,0,0,.30);"
+            f"-webkit-text-stroke:{2*w:.1f}px {oc};paint-order:stroke fill;letter-spacing:.012em;"
+            f"padding:0 {w:.1f}px;margin-bottom:{w*1.8:.1f}px")
 
 
 def page(cfg, locale, device, n, slide, text):
@@ -214,6 +257,8 @@ def page(cfg, locale, device, n, slide, text):
     pill = text.get('pill', '')
     # Room for a corner decoration on the side the headline ends (mirrored for right-to-left).
     hl_far = cfg.get('headline_right', 186)
+    # A centred headline keeps the same free space on both sides (it stays centred and clear of corner art).
+    hl_near = hl_far if cfg.get('headline_align') == 'center' else 64
     return f'''<!doctype html><html lang="{locale}" dir="{direction}"><head><meta charset="utf-8">{head}<style>
 html,body{{margin:0;width:{W}px;height:{H}px;overflow:hidden}}
 body{{position:relative;background:
@@ -222,10 +267,11 @@ body{{position:relative;background:
 .layer{{position:absolute;left:0;top:0}}
 .deco{{position:absolute;filter:drop-shadow(0 {26*k:.0f}px {30*k:.0f}px rgba(5,20,80,.45))}}
 .badge{{border-radius:50%;border:{12*k:.0f}px solid #fff;box-shadow:0 {18*k:.0f}px 0 rgba(10,40,120,.35)}}
-.hl{{position:absolute;left:{(hl_far if direction == 'rtl' else 64)*k:.0f}px;right:{(64 if direction == 'rtl' else hl_far)*k:.0f}px;top:{60*sy:.0f}px;height:{620*sy:.0f}px;display:flex;flex-direction:column;z-index:7}}
+.hl{{position:absolute;left:{(hl_far if direction == 'rtl' else hl_near)*k:.0f}px;right:{(hl_near if direction == 'rtl' else hl_far)*k:.0f}px;top:{60*sy:.0f}px;height:{slide.get('headline_height', cfg.get('headline_height', 620))*sy:.0f}px;display:flex;flex-direction:column;z-index:7;{'align-items:center;text-align:center' if cfg.get('headline_align') == 'center' else ''}}}
 .hl span{{display:block;font-family:{fam};font-weight:{weight};font-stretch:{stretch};line-height:{lh};letter-spacing:-.005em;white-space:nowrap;
-  text-transform:uppercase;text-shadow:0 {8*k:.0f}px 0 {th['shadow']}}}
+  text-transform:{'uppercase' if cfg.get('headline_upper', True) else 'none'};text-shadow:{headline_shadow(th, k)}}}
 .l1{{color:{th['headline']}}} .l2{{color:{th['accent']}}}
+{headline_box_css(th, k, cfg.get('headline_align') == 'center', direction == 'rtl')}
 .device{{position:absolute;z-index:4;filter:drop-shadow(0 {50*k:.0f}px {60*k:.0f}px rgba(5,25,90,.55));transform-origin:50% 50%;box-sizing:border-box}}
 .device .screen{{position:absolute;object-fit:cover}}
 .device .bezel{{position:absolute;left:0;top:0;width:100%;height:100%}}
@@ -251,20 +297,44 @@ body{{position:relative;background:
   const maxW = box.clientWidth, maxH = box.clientHeight;
   const l1 = box.querySelector('.l1'), l2 = box.querySelector('.l2');
   // Both lines start large and shrink until they fit; then they share the smaller size.
-  let s1 = {360*k:.0f}, s2 = {360*k:.0f};
+  // `headline_max` caps the size so short headlines match the others (one scale across the set).
+  // A caption's `size` (design px) sets one headline size for a whole locale; it only shrinks if a line would not fit.
+  let s1 = {text.get('size', cfg.get('headline_max', 360))*k:.0f}, s2 = {text.get('size', cfg.get('headline_max', 360))*k:.0f};
   const fit = () => {{ l1.style.fontSize = s1 + 'px'; l2.style.fontSize = s2 + 'px'; }};
   fit();
   while (l1.scrollWidth > maxW && s1 > 40) {{ s1 -= 4; fit(); }}
   while (l2.scrollWidth > maxW && s2 > 40) {{ s2 -= 4; fit(); }}
   const s = Math.min(s1, s2); s1 = s2 = s; fit();
   while (box.scrollHeight > maxH && s1 > 40) {{ s1 -= 4; s2 -= 4; fit(); }}
+  document.body.dataset.hsize = s1 / {k};  // read by `headline_uniform` (design px)
   // Device right under the headline's real height.
   const textH = (l1.textContent ? l1.offsetHeight : 0) + (l2.textContent ? l2.offsetHeight : 0);
-  document.getElementById('device').style.top = (box.offsetTop + textH + {46*k:.0f}) + 'px';
+  // `device_top` pins the device (design px); otherwise it sits right under the headline.
+  document.getElementById('device').style.top = {('%.0f' % (cfg['device_top']*sy)) if 'device_top' in cfg else '(box.offsetTop + textH + %.0f)' % (cfg.get('device_gap', 46)*k)} + 'px';
   const pill = document.getElementById('pill');
   if (pill) {{ let ps = {78*k:.0f}; while (pill.offsetWidth > {1000*k:.0f} && ps > 30) {{ ps -= 2; pill.style.fontSize = ps + 'px'; }} }}
 }})();
 </script></body></html>'''
+
+
+def uniform_headlines(cfg, locale, device, slides, texts):
+    """`headline_uniform`: one headline size for every slide of a locale, the largest that fits the
+    longest line (measured in Chrome with the locale's own fonts)."""
+    import re
+    from .common import dump_dom
+    dev = DEVICES[device]
+    sizes = []
+    for n, (slide, text) in enumerate(zip(slides, texts), start=1):
+        probe = dict(text, size=cfg.get('headline_max', 360))
+        dom = dump_dom(page(cfg, locale, device, n, slide, probe), dev['w'], dev['h'])
+        m = re.search(r'data-hsize="([0-9.]+)"', dom)
+        if m:
+            sizes.append(float(m.group(1)))
+    if not sizes:
+        return texts
+    size = min(sizes)
+    print(f'{locale}: headline size {size:.0f}')
+    return [dict(t, size=size) for t in texts]
 
 
 def render(cfg, locale, device='iphone69', only=None):
@@ -275,6 +345,8 @@ def render(cfg, locale, device='iphone69', only=None):
     dev = DEVICES[device]
     out_dir = project_path(cfg, cfg.get('out_dir', 'out'), 'screenshots', device, locale)
     written = []
+    if cfg.get('headline_uniform'):
+        texts = uniform_headlines(cfg, locale, device, slides, texts)
     for n, (slide, text) in enumerate(zip(slides, texts), start=1):
         if only and n not in only:
             continue
