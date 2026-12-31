@@ -9,7 +9,10 @@ Repository: https://github.com/efe-efekan/store-media-kit
 ## What it makes
 - Screenshots, two layouts: "framed" (two-line keyword headline + the app's real capture in a device frame +
   a short caption pill) or "fullscreen" (games: the clean in-game capture fills the image, a rounded panel at
-  the bottom holds the two-line caption); set "layout" globally or per slide.
+  the bottom holds the two-line caption); set "layout" globally or per slide. "style": "studio" is a designed set with
+  page templates (hero, phone, angled, top) and pieces around the device (card, art, glass, note, banner, metrics, boxes,
+  stats, scores, strip); texts starting with @ come from slides[n].t of the caption file. Start: kit.py init <folder>
+  --style studio. Guide: docs/STUDIO.md.
   Devices: iphone69 (1320x2868), ipad13 (2064x2752), android_phone (1080x1920), android_tablet7 (1200x1920),
   android_tablet10 (1600x2560).
 - App Store header 5244x2950 or 3840x1646; Google Play feature graphic 1024x500 (logo on brand background).
@@ -63,4 +66,5 @@ user's real app captures and their own artwork.
 - docs/MEDIA-JSON.md: every config field
 - docs/CAPTURE.md: clean captures on iOS, Android, Flutter
 - docs/STORE-SPECS.md: App Store / Google Play sizes and limits
+- docs/STUDIO.md: the studio style step by step (pages, pieces, sample data, many languages, upload and audit)
 - docs/DESIGN-RULES.md: what makes store screenshots convert

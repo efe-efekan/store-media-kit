@@ -92,6 +92,15 @@ one step at a time. I'll paste back any errors.
 
 Then run the commands it gives you in a terminal inside the `store-media-kit` folder.
 
+## 9. A designed set in the studio style
+
+```text
+Use store-media-kit (read AGENTS.md and docs/STUDIO.md) and make my store screenshots in the studio style.
+Look at my app first and propose the pages and their order in one line each, with a two-line headline built from
+words people search for. Then capture the screens with good sample data and show me English and my language on one sheet.
+Other languages, iPad and the upload only after I say yes.
+```
+
 ---
 
 ### Tips that make the AI do better work

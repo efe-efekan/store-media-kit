@@ -2,7 +2,7 @@
 """store-media-kit: store screenshots, banners and preview videos for any app (App Store + Google Play).
 
     python3 kit.py doctor                         # what is installed / missing
-    python3 kit.py init  <folder>                 # new project from the template
+    python3 kit.py init  <folder> [--style studio]  # new project from the template
     python3 kit.py fonts                          # one-time: CJK / Thai / Hindi / Arabic / Hebrew fonts
     python3 kit.py check <project>                # config, texts, captures and store limits
     python3 kit.py shots <project> [--device iphone69] [--locale en,tr] [--slides 1,4]
@@ -16,6 +16,7 @@ Devices: iphone69 (6.9" iPhone), ipad13 (13" iPad), android_phone, android_table
 <project> is the folder that holds media.json. Full guide: README.md.
 """
 import argparse
+import json
 import os
 import platform
 import shutil
@@ -25,7 +26,7 @@ import tarfile
 import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from kit import common, header, screens  # noqa: E402
+from kit import common, header, screens, studio  # noqa: E402
 
 KIT = common.KIT
 DEVICE_CHOICES = sorted(common.DEVICES)
@@ -62,6 +63,27 @@ def cmd_doctor(_):
     sys.exit(0 if ok else 1)
 
 
+def start_studio(dst):
+    """The eight studio pages of examples/plants as a starting point: same media.json and captions, the example's
+    art as placeholders. The captures stay empty on purpose: they must be your own app's."""
+    src = os.path.join(KIT, 'examples', 'plants')
+    cfg = json.load(open(os.path.join(src, 'media.json'), encoding='utf-8'))
+    cfg['_readme'] = 'Studio style. Replace every picture in art/, the captions in texts/en.json and add your captures. Guide: docs/STUDIO.md'
+    cfg['app'] = {'name': 'My App', 'bundle_id': 'com.example.myapp'}
+    cfg['status_bar'] = 'remove'
+    cfg.pop('_status_bar_help', None)
+    cfg['store_locales'] = {'en': ['en-US']}
+    for s in cfg['slides']:
+        if 'raw' in s:
+            s['raw'] = s['raw'].replace('.jpg', '.png')
+        for f in s.get('floats', []):
+            if f.get('type') == 'banner':
+                f['app'] = 'My App'
+    json.dump(cfg, open(os.path.join(dst, 'media.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+    shutil.copy(os.path.join(src, 'texts', 'en.json'), os.path.join(dst, 'texts', 'en.json'))
+    shutil.copytree(os.path.join(src, 'art'), os.path.join(dst, 'art'), dirs_exist_ok=True)
+
+
 def cmd_init(a):
     dst = os.path.abspath(a.project)
     if os.path.exists(os.path.join(dst, 'media.json')):
@@ -72,6 +94,11 @@ def cmd_init(a):
                     ignore=shutil.ignore_patterns('node_modules', 'out', '.remotion'))
     if os.path.isdir(common.EXT_FONTS):
         shutil.copytree(common.EXT_FONTS, os.path.join(vdst, 'public', 'fonts', 'ext'), dirs_exist_ok=True)
+    if a.style == 'studio':
+        start_studio(dst)
+    elif a.style:
+        cfg = json.load(open(os.path.join(dst, 'media.json'), encoding='utf-8'))
+        json.dump({'style': a.style, **cfg}, open(os.path.join(dst, 'media.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
     kit = os.path.join(KIT, 'kit.py')
     print(f'''new project: {dst}
 
@@ -109,7 +136,6 @@ def cmd_fonts(_):
 def cmd_video(a):
     """Creates / refreshes <project>/video from the template and copies every file media.json
     "video" points at (opening image, logo, screenshots used as shots…) into video/public/."""
-    import json
     cfg = common.load_config(a.project)
     vdst = common.project_path(cfg, 'video')
     shutil.copytree(os.path.join(KIT, 'video'), vdst, dirs_exist_ok=True,
@@ -266,6 +292,8 @@ def cmd_check(a):
             continue
         want = common.DEVICES[dev]
         for i, slide in enumerate(cfg.get('slides', []), 1):
+            if slide.get('template') == 'hero':
+                continue  # studio hero: a picture, no capture
             try:
                 shot = screens.raw_capture(cfg, cfg.get('fallback_locale', 'en'), dev, i, slide)
                 w, h = common.image_size(shot)
@@ -281,6 +309,16 @@ def cmd_check(a):
             for src in srcs:
                 if not os.path.exists(common.project_path(cfg, src)):
                     errors.append(f'slide {i}: missing decoration {src}')
+    if any(s.get('layout', cfg.get('layout')) == 'studio' for s in cfg.get('slides', [])):
+        for i, slide in enumerate(cfg['slides'], 1):
+            for src in studio.files(slide):
+                if not any(os.path.exists(common.project_path(cfg, src.replace('{locale}', loc))) for loc in common.text_locales(cfg)):
+                    errors.append(f'slide {i}: missing picture {src}')
+            for loc in common.text_locales(cfg):
+                slides = common.load_texts(cfg, loc).get('slides', [])
+                have = set(slides[i - 1].get('t', {})) if i <= len(slides) else set()
+                for k in sorted(studio.keys(slide) - have):
+                    errors.append(f'texts/{loc}.json slide {i}: missing "t"."{k}"')
     for key in ('store_locales', 'play_locales'):
         mapped = set(cfg.get(key, {}))
         for loc in mapped - set(common.text_locales(cfg)):
@@ -299,7 +337,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest='cmd', required=True)
     s = sub.add_parser('doctor', help='check what is installed'); s.set_defaults(f=cmd_doctor)
-    s = sub.add_parser('init', help='new project'); s.add_argument('project'); s.set_defaults(f=cmd_init)
+    s = sub.add_parser('init', help='new project'); s.add_argument('project')
+    s.add_argument('--style', choices=sorted(common.STYLES)); s.set_defaults(f=cmd_init)
     s = sub.add_parser('fonts', help='download non-Latin fonts once'); s.set_defaults(f=cmd_fonts)
     s = sub.add_parser('check', help='validate a project'); s.add_argument('project'); s.set_defaults(f=cmd_check)
     s = sub.add_parser('shots', help='render screenshots'); s.add_argument('project'); s.add_argument('--locale')

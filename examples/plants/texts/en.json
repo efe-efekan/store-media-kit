@@ -1,0 +1,107 @@
+{
+ "slides": [
+  {
+   "line1": "Your Plant",
+   "line2": "Doctor",
+   "t": {
+    "water": "Water",
+    "light": "Light",
+    "soil": "Soil",
+    "all": "All in one app",
+    "w": "Watering",
+    "l": "Light",
+    "r": "Repotting",
+    "f": "Feeding"
+   }
+  },
+  {
+   "line1": "Know Your",
+   "line2": "Plants",
+   "t": {
+    "strong": "Strong point",
+    "stem": "Stem line",
+    "ok": "Healthy range",
+    "bal": "Growth balance",
+    "range": "Typical 0 to 2.4 cm",
+    "v": "1.1",
+    "a": "From one photo",
+    "b": "On your phone"
+   }
+  },
+  {
+   "line1": "Greener in",
+   "line2": "28 Days",
+   "t": {
+    "w": "Watering",
+    "l": "Light",
+    "r": "Repotting",
+    "b1": "2 minutes a day",
+    "b1p": "3 steps, one at a time",
+    "b2": "Picked for you",
+    "b2p": "Steps matched to your plant"
+   }
+  },
+  {
+   "line1": "See Them",
+   "line2": "Grow",
+   "t": {
+    "n1": "A new frame every week",
+    "n2": "Auto-aligned",
+    "n3": "Kept on your phone"
+   }
+  },
+  {
+   "line1": "Watering",
+   "line2": "Reminder",
+   "t": {
+    "note": "Time to water your 2 plants",
+    "now": "now",
+    "b1": "Right on time",
+    "b1p": "Every plant at its own hour",
+    "b2": "Shows what’s left",
+    "b2p": "Today’s list and the next one"
+   }
+  },
+  {
+   "line1": "Every Leaf,",
+   "line2": "Measured",
+   "t": {
+    "a": "Leaf colour",
+    "b": "Growth balance",
+    "c": "Stem line",
+    "av": "101",
+    "bv": "1.1"
+   }
+  },
+  {
+   "line1": "Your Plant Care",
+   "line2": "Routine",
+   "t": {
+    "w": "Watering",
+    "l": "Light",
+    "f": "Feeding",
+    "b1": "From your photo",
+    "b1p": "A new focus every week",
+    "b2": "Morning and evening",
+    "b2p": "See what to do, step by step"
+   }
+  },
+  {
+   "line1": "A Care Plan",
+   "line2": "Made for Yours",
+   "t": {
+    "s": "Strong point",
+    "st": "Stem line",
+    "f": "Your focus",
+    "ft": "Leaf colour",
+    "c": "Leaf by leaf",
+    "ct": "New leaves",
+    "n": "Nov 29 to Dec 27"
+   }
+  }
+ ],
+ "video": {
+  "line1": "Your Plant",
+  "line2": "Doctor"
+ }
+}

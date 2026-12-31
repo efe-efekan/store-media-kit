@@ -11,6 +11,7 @@ Layout (designed on the 1320x2868 iPhone canvas, scaled for other devices):
 import os
 import random
 
+from . import studio
 from .common import DEVICES, clean_capture, font_css, image_size, load_texts, project_path, render_html, url
 
 BASE_W, BASE_H = 1320, 2868
@@ -236,8 +237,12 @@ def headline_shadow(th, k):
 
 
 def page(cfg, locale, device, n, slide, text):
-    if slide.get('layout', cfg.get('layout', 'framed')) == 'fullscreen':
+    layout = slide.get('layout', cfg.get('layout', 'framed'))
+    if layout == 'fullscreen':
         return page_fullscreen(cfg, locale, device, n, slide, text)
+    if layout == 'studio':
+        shot = None if slide.get('template') == 'hero' else raw_capture(cfg, locale, device, n, slide)
+        return studio.page(cfg, locale, device, slide, text, shot)
     dev = DEVICES[device]
     W, H = dev['w'], dev['h']
     sx, sy = W / BASE_W, H / BASE_H

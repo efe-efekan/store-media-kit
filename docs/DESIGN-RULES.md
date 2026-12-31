@@ -18,7 +18,11 @@ Learned the hard way while shipping real apps. The defaults of the kit already f
    For games, avoid HUD clutter (score popups, combo text, menus) in the capture.
 9. **Your own art only.** Small decorations from your app in the corners; never other brands.
 10. **No numbers that change** (level counts, prices, user counts) and no claims you can't keep.
-11. **Localise for each market**, using the words people there search for. Keep feature names identical
+11. **Take one thing out of the screen and make it large.** At thumbnail size nobody reads the app; a big number, card or
+    object beside the device is what they see ([STUDIO.md](STUDIO.md)).
+12. **Good sample data.** High but believable results, realistic doses and prices, the same value everywhere on a page.
+13. **Never two similar screens side by side.** Look at the whole set in one row before you fix the order.
+14. **Localise for each market**, using the words people there search for. Keep feature names identical
     to the app.
 
 ## Preview video

@@ -17,7 +17,7 @@ Google Play, her dilde, tek bir ayar dosyasından. Yapay zeka asistanınızla ku
 
 | Çıktı | Ölçü | Mağaza |
 | --- | --- | --- |
-| Dört hazır [stil](docs/STYLES.md): her uygulama için **bold**, **sticker** ve **outline** (başlık + cihaz çerçevesinde uygulama), oyunlar için **game** (oyun içi ekran tüm görseli kaplar) | iPhone 6.9" **1320×2868** · iPad 13" **2064×2752** | App Store |
+| Beş hazır [stil](docs/STYLES.md): her uygulama için **bold**, **sticker** ve **outline** (başlık + cihaz çerçevesinde uygulama), tasarlanmış bir set için [**studio**](docs/STUDIO.tr.md) (altın başlıklı kapak, telefonun çevresinde iri parçalar), oyunlar için **game** (oyun içi ekran tüm görseli kaplar) | iPhone 6.9" **1320×2868** · iPad 13" **2064×2752** | App Store |
 | Aynı görseller Android için | telefon **1080×1920** · 7" tablet **1200×1920** · 10" tablet **1600×2560** | Google Play |
 | Ürün sayfası header'ı (marka zemininde logo) | **5244×2950** · **3840×1646** | App Store |
 | Öne çıkan görsel (feature graphic) | **1024×500** | Google Play |
@@ -35,16 +35,31 @@ Google Play, her dilde, tek bir ayar dosyasından. Yapay zeka asistanınızla ku
 `media.json`'a tek satır (`"style": "sticker"`) hazır bir görünüm seçer; marka renklerinizi ekleyin, bitti.
 Stilin ayarladığı her şeyi yine tek tek değiştirebilirsiniz.
 
-<img src="docs/images/styles.jpg" alt="Dört stil: bold, sticker, outline ve game" width="100%">
+<img src="docs/images/styles.jpg" alt="Beş stil: bold, sticker, outline, studio ve game" width="100%">
 
 | Stil | Uygun olduğu |
 | --- | --- |
 | `bold` (varsayılan) | güçlü marka rengi olan uygulamalar; klasik mağaza görünümü |
 | `sticker` | çoğu uygulama: verimlilik, finans, sağlık, eğitim, yaşam tarzı, araçlar |
 | `outline` | parlak, kalabalık ya da fotoğraflı zeminler; çocuk ve casual uygulamalar |
+| `studio` | tasarlanmış, şık bir set isteyenler: sağlık, güzellik, yaşam tarzı, eğitim, gösterecek bir sonucu olan her uygulama |
 | `game` | oyunlar: oyun içi ekran tüm görseli kaplar |
 
 Ayrıntı: **[docs/STYLES.md](docs/STYLES.md)**.
+
+### Studio stili
+
+Tek set gibi duran sekiz sayfa şablonu: altın başlıklı koyu kapak ve altında bütün özellikler, cam kutulu açılı telefon,
+ders kartları, önce ve sonra, bildirimli hatırlatıcı, ölçümler, rutin ve plan. Yazılar dil başına tek dosyada durur, parçalar
+telefonun kenarına asılır; iPad, Android ve sağdan sola diller için ayrıca uğraşmazsınız.
+
+<img src="docs/images/studio.jpg" alt="Uydurma bir bitki uygulaması için studio stilinde sekiz sayfa" width="100%">
+
+```bash
+python3 kit.py init ../uygulamam/store-media --style studio      # setin tamamı hazır gelir, içini doldurursunuz
+```
+
+Resimli, adım adım öğretici: **[docs/STUDIO.tr.md](docs/STUDIO.tr.md)**.
 
 ## En kolay yol: yapay zekaya yaptırın
 

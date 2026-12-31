@@ -5,6 +5,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from urllib.parse import quote
 
 KIT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS = os.path.join(KIT, 'assets')
@@ -66,7 +67,8 @@ def chrome():
 
 def url(path):
     p = os.path.abspath(path).replace('\\', '/')
-    return 'file://' + ('' if p.startswith('/') else '/') + p
+    # Quoted: a folder with a space or a non-Latin letter would otherwise break every CSS url(...).
+    return 'file://' + ('' if p.startswith('/') else '/') + quote(p, safe='/:')
 
 
 # Ready-made looks: `"style": "<name>"` in media.json. Every key can still be set on its own
@@ -90,6 +92,13 @@ STYLES = {
         'theme': {'top': '#ffe27a', 'mid': '#ffcf3f', 'bottom': '#f6b21f', 'glow': 'rgba(255,255,255,.3)',
                   'headline': '#ffffff', 'accent': '#ffffff', 'headline_outline': '#3b2412', 'shadow': 'rgba(0,0,0,0)',
                   'sparks': False},
+    },
+    # Calm warm background, black condensed headline, a softly lit device and large floating pieces around it;
+    # five page templates and a dark hero with a gold headline. Guide: docs/STUDIO.md.
+    'studio': {
+        'layout': 'studio',
+        'theme': {'top': '#f2efeb', 'mid': '#f2efeb', 'bottom': '#f2efeb', 'headline': '#111111', 'accent': '#111111',
+                  'studio_accent': '#ff6b57', 'confetti': [], 'sparks': False},
     },
     # Games: the in-game capture fills the image, a bold arched caption sits on a domed panel.
     'game': {'layout': 'fullscreen'},
@@ -144,6 +153,9 @@ def render_html(html, out, w, h, budget_ms=5000, transparent=False):
         os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
         subprocess.run([chrome(), '--headless=new', f'--user-data-dir={work}/profile', '--hide-scrollbars',
                         '--force-device-scale-factor=1', f'--window-size={w},{h}',
+                        # software drawing, and the picture only after every layer is painted: with several renders
+                        # at once the GPU path sometimes saved a 3D device or a glass box half drawn
+                        '--disable-gpu', '--run-all-compositor-stages-before-draw',
                         f'--virtual-time-budget={budget_ms}', '--allow-file-access-from-files',
                         *(['--default-background-color=00000000'] if transparent else []),
                         f'--screenshot={os.path.abspath(out)}', url(page)], check=True, capture_output=True)

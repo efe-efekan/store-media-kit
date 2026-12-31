@@ -1,0 +1,107 @@
+{
+ "slides": [
+  {
+   "line1": "Bitki",
+   "line2": "Doktorun",
+   "t": {
+    "water": "Su",
+    "light": "Işık",
+    "soil": "Toprak",
+    "all": "Hepsi tek uygulamada",
+    "w": "Sulama",
+    "l": "Işık",
+    "r": "Saksı",
+    "f": "Besin"
+   }
+  },
+  {
+   "line1": "Bitkini",
+   "line2": "Tanı",
+   "t": {
+    "strong": "Güçlü yanı",
+    "stem": "Gövde çizgisi",
+    "ok": "Sağlıklı aralıkta",
+    "bal": "Büyüme dengesi",
+    "range": "Tipik 0 - 2,4 cm",
+    "v": "1,1",
+    "a": "Tek fotoğraftan",
+    "b": "Telefonunda"
+   }
+  },
+  {
+   "line1": "28 Günde",
+   "line2": "Yemyeşil",
+   "t": {
+    "w": "Sulama",
+    "l": "Işık",
+    "r": "Saksı",
+    "b1": "Günde 2 dakika",
+    "b1p": "3 adım, sırayla",
+    "b2": "Sana özel",
+    "b2p": "Adımlar bitkine göre seçilir"
+   }
+  },
+  {
+   "line1": "Büyümesini",
+   "line2": "Gün Gün Gör",
+   "t": {
+    "n1": "Her hafta yeni bir kare",
+    "n2": "Otomatik hizalı",
+    "n3": "Telefonunda kalır"
+   }
+  },
+  {
+   "line1": "Bitki Sulama",
+   "line2": "Hatırlatıcı",
+   "t": {
+    "note": "2 bitkini sulama vakti geldi",
+    "now": "şimdi",
+    "b1": "Vaktinde hatırlatır",
+    "b1p": "Her bitki kendi saatinde",
+    "b2": "Kalanı gösterir",
+    "b2p": "Bugünün listesi ve sıradaki"
+   }
+  },
+  {
+   "line1": "Her Yaprak",
+   "line2": "Ölçülür",
+   "t": {
+    "a": "Yaprak rengi",
+    "b": "Büyüme dengesi",
+    "c": "Gövde çizgisi",
+    "av": "101",
+    "bv": "1,1"
+   }
+  },
+  {
+   "line1": "Bitki Bakım",
+   "line2": "Rutinin",
+   "t": {
+    "w": "Sulama",
+    "l": "Işık",
+    "f": "Besin",
+    "b1": "Fotoğrafına göre",
+    "b1p": "Her hafta yeni bir konu",
+    "b2": "Sabah ve akşam",
+    "b2p": "Ne yapacağını adım adım gör"
+   }
+  },
+  {
+   "line1": "Bitkine Özel",
+   "line2": "Bir Plan",
+   "t": {
+    "s": "Güçlü yanı",
+    "st": "Gövde çizgisi",
+    "f": "Odağın",
+    "ft": "Yaprak rengi",
+    "c": "Yaprak yaprak",
+    "ct": "Yeni yaprak",
+    "n": "29 Kas - 27 Ara"
+   }
+  }
+ ],
+ "video": {
+  "line1": "Bitki",
+  "line2": "Doktorun"
+ }
+}

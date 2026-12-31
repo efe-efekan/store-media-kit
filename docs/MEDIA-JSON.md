@@ -10,6 +10,7 @@ Complete examples: [`examples/habits/media.json`](../examples/habits/media.json)
 | --- | --- | --- |
 | `name` | `"Demo Tiles"` | logs |
 | `bundle_id` | `"com.example.demotiles"` | App Store upload scripts (finds your app) |
+| `app_id` | `"1234567890"` | optional: the number in the app's App Store Connect address; `upload/replace_screenshots.rb` stops if the store answers with another app |
 
 ## theme
 
@@ -58,6 +59,7 @@ top-corner decoration), `headline_weight` (900), `headline_stretch` (`"62%"`), `
 | Layout | Look | Best for |
 | --- | --- | --- |
 | `framed` (default) | big headline at the top, the capture inside a device frame, caption pill at the bottom | apps, and games that want a polished look |
+| `studio` | page templates with large pieces around the device (`template`, `floats`, `boxes`, `metrics`, `stats`, `scores`, `strip`); every key is in [STUDIO.md](STUDIO.md#the-pieces) | apps that want a designed set |
 | `fullscreen` | the capture fills the whole image (no device frame), a rounded brand panel at the bottom with a two-line caption in a bold rounded font (line 1 gold, line 2 white) | **games**: the in-game screen speaks for itself |
 
 Mixing both in one set works well (e.g. slides 2 and 4 fullscreen). For `fullscreen`, use captures
@@ -85,7 +87,7 @@ Per slide: `caption_slant`, `caption_arc`, `caption_tilt`, `focus_y`.
 
 ### style
 
-`"style"` (top level): a ready-made look — `bold` (default), `sticker`, `outline` or `game`. It fills in the
+`"style"` (top level): a ready-made look — `bold` (default), `sticker`, `outline`, `studio` or `game`. It fills in the
 keys below (and some `theme` colours); anything you set yourself wins. See [STYLES.md](STYLES.md).
 
 ### Headline style (framed layout)

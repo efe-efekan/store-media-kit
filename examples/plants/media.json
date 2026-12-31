@@ -1,0 +1,375 @@
+{
+  "_readme": "Example project in the studio style: a fictional plant-care app. Render it with: python3 kit.py shots examples/plants --locale en",
+  "app": {
+    "name": "Demo Plants",
+    "bundle_id": "com.example.demoplants"
+  },
+  "style": "studio",
+  "devices": [
+    "iphone69",
+    "ipad13",
+    "android_phone"
+  ],
+  "slides": [
+    {
+      "_page": "1 hero: the promise, three scores, and every feature in one strip",
+      "template": "hero",
+      "background": "art/hero.jpg",
+      "focus": "50% 100%",
+      "scores": [
+        {
+          "label": "@water",
+          "value": "92",
+          "x": 0.035,
+          "y": 0.335,
+          "point": [
+            0.33,
+            0.455
+          ],
+          "color": "#4aa8f0"
+        },
+        {
+          "label": "@light",
+          "value": "88",
+          "x": 0.66,
+          "y": 0.3,
+          "point": [
+            0.62,
+            0.43
+          ],
+          "color": "#ffb020"
+        },
+        {
+          "label": "@soil",
+          "value": "90",
+          "x": 0.37,
+          "y": 0.675,
+          "point": [
+            0.6,
+            0.655
+          ],
+          "color": "#ff8f73"
+        }
+      ],
+      "strip_title": "@all",
+      "strip": [
+        {
+          "src": "art/card-water.png",
+          "label": "@w"
+        },
+        {
+          "src": "art/card-light.png",
+          "label": "@l"
+        },
+        {
+          "src": "art/card-repot.png",
+          "label": "@r"
+        },
+        {
+          "src": "art/card-feed.png",
+          "label": "@f"
+        }
+      ]
+    },
+    {
+      "_page": "2 angled device: two glass boxes enlarge one label and one scale",
+      "template": "angled",
+      "raw": "01.jpg",
+      "floats": [
+        {
+          "type": "glass",
+          "side": "right",
+          "at": 0.17,
+          "w": 520,
+          "overlap": 270,
+          "label": "@strong",
+          "title": "@stem",
+          "value": "99",
+          "unit": "/100",
+          "bar": 99,
+          "chips": [
+            "123°",
+            "@ok"
+          ]
+        },
+        {
+          "type": "glass",
+          "side": "left",
+          "at": 0.79,
+          "w": 760,
+          "overlap": 640,
+          "title": "@bal",
+          "value": "@v",
+          "unit": "cm",
+          "label": "@range",
+          "scale": 30,
+          "chips": [
+            "@a",
+            "@b"
+          ]
+        }
+      ]
+    },
+    {
+      "_page": "3 one activity: full-bleed capture, three cards, two boxes",
+      "raw": "02.jpg",
+      "floats": [
+        {
+          "type": "card",
+          "src": "art/card-water.png",
+          "label": "@w",
+          "side": "left",
+          "at": 0.13,
+          "rot": -5
+        },
+        {
+          "type": "card",
+          "src": "art/card-light.png",
+          "label": "@l",
+          "side": "right",
+          "at": 0.38,
+          "rot": 4
+        },
+        {
+          "type": "card",
+          "src": "art/card-repot.png",
+          "label": "@r",
+          "side": "left",
+          "at": 0.56,
+          "rot": -3
+        }
+      ],
+      "boxes": [
+        {
+          "icon": "timer",
+          "title": "@b1",
+          "text": "@b1p"
+        },
+        {
+          "icon": "star",
+          "title": "@b2",
+          "text": "@b2p"
+        }
+      ]
+    },
+    {
+      "_page": "4 progress: before and after, dark notes; the device bleeds off",
+      "raw": "03.jpg",
+      "floats": [
+        {
+          "type": "note",
+          "icon": "camera",
+          "text": "@n1",
+          "side": "left",
+          "at": -0.018,
+          "rot": -4
+        },
+        {
+          "type": "note",
+          "icon": "target",
+          "text": "@n2",
+          "side": "right",
+          "at": 0.5,
+          "rot": 4
+        },
+        {
+          "type": "note",
+          "icon": "lock",
+          "text": "@n3",
+          "side": "left",
+          "at": 0.7,
+          "rot": -4
+        }
+      ]
+    },
+    {
+      "_page": "5 reminder: a notification over the device, big colourful art around it",
+      "raw": "04.jpg",
+      "floats": [
+        {
+          "type": "banner",
+          "icon": "art/icon.png",
+          "text": "@note",
+          "app": "Demo Plants",
+          "time": "@now"
+        },
+        {
+          "type": "art",
+          "src": "art/drop.png",
+          "side": "left",
+          "at": 0.16,
+          "w": 330,
+          "overlap": 120,
+          "rot": -18,
+          "behind": true,
+          "bleed": 70
+        },
+        {
+          "type": "art",
+          "src": "art/can.png",
+          "side": "right",
+          "at": 0.08,
+          "w": 420,
+          "overlap": 90,
+          "rot": 8,
+          "bleed": 90
+        },
+        {
+          "type": "art",
+          "src": "art/drop.png",
+          "side": "right",
+          "at": 0.6,
+          "w": 260,
+          "overlap": 50,
+          "rot": 16
+        },
+        {
+          "type": "art",
+          "src": "art/sun.png",
+          "side": "left",
+          "at": 0.68,
+          "w": 360,
+          "overlap": 70,
+          "rot": 10,
+          "bleed": 80
+        }
+      ],
+      "boxes": [
+        {
+          "icon": "bell",
+          "title": "@b1",
+          "text": "@b1p"
+        },
+        {
+          "icon": "calendar",
+          "title": "@b2",
+          "text": "@b2p"
+        }
+      ]
+    },
+    {
+      "_page": "6 the numbers: a row of metrics over a large device",
+      "raw": "05.jpg",
+      "metrics": [
+        {
+          "label": "@a",
+          "value": "@av",
+          "unit": "%"
+        },
+        {
+          "label": "@b",
+          "value": "@bv",
+          "unit": "cm"
+        },
+        {
+          "label": "@c",
+          "value": "123°"
+        }
+      ]
+    },
+    {
+      "_page": "7 the daily routine: cards stand beside the rows they belong to",
+      "raw": "06.jpg",
+      "device_width": 0.62,
+      "floats": [
+        {
+          "type": "card",
+          "src": "art/card-feed.png",
+          "label": "@f",
+          "side": "left",
+          "at": 0.33,
+          "rot": -4,
+          "overlap": 30,
+          "w": 272
+        },
+        {
+          "type": "card",
+          "src": "art/card-water.png",
+          "label": "@w",
+          "side": "right",
+          "at": 0.16,
+          "rot": 4,
+          "overlap": 30,
+          "w": 272
+        },
+        {
+          "type": "card",
+          "src": "art/card-light.png",
+          "label": "@l",
+          "side": "right",
+          "at": 0.74,
+          "rot": -3,
+          "overlap": 30,
+          "w": 272
+        }
+      ],
+      "boxes": [
+        {
+          "icon": "scan",
+          "title": "@b1",
+          "text": "@b1p"
+        },
+        {
+          "icon": "sun",
+          "title": "@b2",
+          "text": "@b2p"
+        }
+      ]
+    },
+    {
+      "_page": "8 the plan: the page is turned upside down, stat cards close the set",
+      "template": "top",
+      "raw": "07.jpg",
+      "stats": [
+        {
+          "rows": [
+            {
+              "label": "@s",
+              "title": "@st",
+              "value": "99",
+              "bar": 99
+            },
+            {
+              "label": "@f",
+              "title": "@ft",
+              "value": "78",
+              "bar": 78,
+              "color": "#a9cc3a"
+            }
+          ]
+        },
+        {
+          "label": "@c",
+          "title": "@ct",
+          "from": "67",
+          "to": "81",
+          "badge": "+14",
+          "note": "@n"
+        }
+      ]
+    }
+  ],
+  "header": {
+    "logo": "art/logo.png"
+  },
+  "status_bar": "keep",
+  "_status_bar_help": "example captures are generated without a status bar",
+  "store_locales": {
+    "en": [
+      "en-US",
+      "en-GB"
+    ],
+    "tr": [
+      "tr"
+    ],
+    "de": [
+      "de-DE"
+    ],
+    "ja": [
+      "ja"
+    ],
+    "ar": [
+      "ar-SA"
+    ]
+  }
+}

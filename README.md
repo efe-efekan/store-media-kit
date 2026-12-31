@@ -24,7 +24,7 @@ in every language, from one small config file. Built to be driven by your AI ass
 
 | Output | Sizes | Store |
 | --- | --- | --- |
-| Screenshots in four ready-made [styles](docs/STYLES.md): **bold**, **sticker** and **outline** (headline + your app in a device frame) for any app, **game** (the in-game screen fills the image) | iPhone 6.9" **1320×2868** · iPad 13" **2064×2752** | App Store |
+| Screenshots in five ready-made [styles](docs/STYLES.md): **bold**, **sticker** and **outline** (headline + your app in a device frame) for any app, [**studio**](docs/STUDIO.md) (a gold hero and large floating pieces around the device), **game** (the in-game screen fills the image) | iPhone 6.9" **1320×2868** · iPad 13" **2064×2752** | App Store |
 | The same screenshots for Android | phone **1080×1920** · 7" tablet **1200×1920** · 10" tablet **1600×2560** | Google Play |
 | Product page header (logo on your brand background) | **5244×2950** · **3840×1646** | App Store |
 | Feature graphic | **1024×500** | Google Play |
@@ -44,20 +44,35 @@ in every language, from one small config file. Built to be driven by your AI ass
 One line in `media.json` (`"style": "sticker"`) picks a ready-made look; add your brand colours and you're done.
 Every key a style sets can still be changed on its own.
 
-<img src="docs/images/styles.jpg" alt="The four styles: bold, sticker, outline and game" width="100%">
+<img src="docs/images/styles.jpg" alt="The five styles: bold, sticker, outline, studio and game" width="100%">
 
 | Style | Good for |
 | --- | --- |
 | `bold` (default) | apps with a strong brand colour; the classic store look |
 | `sticker` | most apps: productivity, finance, health, education, lifestyle, utilities |
 | `outline` | bright, busy or photo backgrounds; kids and casual apps |
+| `studio` | apps that want a premium, designed set: health, beauty, lifestyle, education, any app with a result to show |
 | `game` | games: the in-game screen fills the image |
 
 More: **[docs/STYLES.md](docs/STYLES.md)**.
 
+### The studio style
+
+Eight page templates that work as one set: a dark hero with a gold headline and every feature in a strip, a device
+turned in 3D with glass boxes, lesson cards, before / after, a reminder with a notification, metrics, a routine and a plan.
+Texts live in one file per language, pieces hang on the device's edges, so iPad, Android and right-to-left come for free.
+
+<img src="docs/images/studio.jpg" alt="Eight pages in the studio style, made for a fictional plant-care app" width="100%">
+
+```bash
+python3 kit.py init ../my-app/store-media --style studio      # the whole set as a starting point
+```
+
+Step-by-step tutorial with the anatomy of each page: **[docs/STUDIO.md](docs/STUDIO.md)** ([Türkçe](docs/STUDIO.tr.md)).
+
 ## Examples
 
-Two fictional demo apps ship in [`examples/`](examples) — a habit tracker (a regular app) and a tile puzzle game — so
+Three fictional demo apps ship in [`examples/`](examples) — a habit tracker (a regular app), a plant-care app (studio style) and a tile puzzle game — so
 you can try the whole pipeline before touching your own app.
 
 <img src="docs/images/examples.jpg" alt="Example screenshots for a habit tracker and a puzzle game" width="100%">
@@ -149,7 +164,7 @@ Thai, Hindi, Arabic and Hebrew.
 | Command | What it does |
 | --- | --- |
 | `kit.py doctor` | Checks Python, Pillow, Chrome, Node, fonts, Xcode, adb, fastlane |
-| `kit.py init <folder>` | New project from the template |
+| `kit.py init <folder> [--style studio]` | New project from the template, or with the whole studio set ready to fill |
 | `kit.py check <project>` | Validates config, captions, captures and store limits |
 | `kit.py shots <project> [--device D] [--locale en,de] [--slides 1,4]` | Renders screenshots to `out/screenshots/<device>/<locale>/` |
 | `kit.py sheet <project> [--device D]` | One contact sheet of every locale, for review |
@@ -235,6 +250,11 @@ cd my-app && bundle exec fastlane ios upload_screenshots_only                   
 export FASTLANE_USER=you@example.com                                               # your Apple ID
 bundle exec ruby ../store-media-kit/upload/upload_previews.rb store-media en        # App Preview video
 bundle exec ruby ../store-media-kit/upload/verify_media.rb store-media              # counts + processing state
+
+# or: replace the sets one by one and compare the store with your files afterwards
+bundle exec ruby ../store-media-kit/upload/replace_screenshots.rb store-media            # shows what would change
+bundle exec ruby ../store-media-kit/upload/replace_screenshots.rb store-media --apply
+bundle exec ruby ../store-media-kit/upload/replace_screenshots.rb store-media --audit    # every picture, every language, in order
 ```
 
 **Google Play** (fastlane `supply`):

@@ -47,8 +47,11 @@ Layout: `framed` (default: headline + device frame) or, common for **games**, `f
 in-game screen fills the image, caption panel at the bottom; no buttons/HUD in the capture). Offer both
 and mix them per slide (`"layout": "fullscreen"` on 1–2 slides) if the user likes.
 Style: `"style"` picks a ready-made look — `bold` (default), `sticker` (sentence case, line 2 on a box;
-most apps), `outline` (outlined headline; bright backgrounds), `game` (fullscreen). Ask the user which fits
-their app; see `docs/STYLES.md`.
+most apps), `outline` (outlined headline; bright backgrounds), `studio` (a designed set: gold hero, 3D device, large
+floating pieces), `game` (fullscreen). Ask the user which fits their app; see `docs/STYLES.md`.
+For `studio` start with `kit.py init <folder> --style studio` and follow **`docs/STUDIO.md`**: it says which page tells
+which story, how pieces are placed (`side`, `at`, `overlap`) and the rules for sample data, words and many languages.
+Replace every placeholder in `art/`; never ship the example's plants.
 Headline style (framed): upper-case, left-aligned and sized per slide by default. For one size across a
 locale use `"headline_uniform": true` (the longest line sets it; keep long-language captions short). Other
 keys: `headline_upper`, `headline_align: "center"`, `theme.accent_box` (line 2 on a coloured sticker box),
@@ -122,6 +125,9 @@ npm run render -- en --preset play                                     # Google 
 App Store: `kit.py fastlane <project> <app>/fastlane/screenshots [--device ipad13]`, then the user's
 `fastlane ios upload_screenshots_only` (lanes in `upload/Fastfile.snippet`). Videos:
 `upload/upload_previews.rb`. Then always `upload/verify_media.rb` and report counts per locale.
+Safest for many languages: `upload/replace_screenshots.rb <project>` (dry run), then `--apply` after the user's yes, then
+`--audit`, which compares every picture in the store with your files, language by language and in order. Put `app.app_id`
+in media.json first, so it can never write to another app.
 Google Play: `kit.py fastlane <project> <app>/fastlane/metadata/android --device android_phone`, then
 `fastlane android upload_play_images`. Play promo video = YouTube URL (the user uploads it).
 Use `LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8` with fastlane when texts are not ASCII.
@@ -131,6 +137,7 @@ Use `LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8` with fastlane when texts are not ASCII
 | Symptom | Fix |
 | --- | --- |
 | Clock / battery / signal visible | capture had a status bar and `"status_bar"` is `"keep"`, or the device's band is too small: set `"status_bar": "remove"` or raise `"status_bar_px": {"<device>": 200}`; videos: increase `video.crop.scale` |
+| A capture is in the wrong language | two scripts used one simulator at the same time: one simulator, one script; check a sheet of all captures by eye before rendering |
 | Tofu boxes / wrong glyphs in ja/ko/zh/th/hi/ar/he | `python3 kit.py fonts`, render again |
 | Headline tiny | caption too long: shorten `line1`/`line2` (`kit.py check` warns at 22 chars) |
 | Capture cropped / stretched | wrong size: recapture on the right simulator / emulator (`kit.py check` warns) |
@@ -140,6 +147,6 @@ Use `LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8` with fastlane when texts are not ASCII
 
 ## Repo map
 
-`kit.py` CLI · `kit/screens.py` screenshot HTML template · `kit/header.py` banners · `kit/common.py`
+`kit.py` CLI · `kit/screens.py` screenshot HTML template · `kit/studio.py` studio page templates · `kit/header.py` banners · `kit/common.py`
 devices, fonts, Chrome · `video/` Remotion template · `upload/` App Store Connect scripts + Fastfile lanes ·
-`capture/` iOS / Android / Flutter capture · `examples/` two fictional demo apps · `docs/` guides.
+`capture/` iOS / Android / Flutter capture · `examples/` three fictional demo apps · `docs/` guides.

@@ -1,0 +1,107 @@
+{
+ "slides": [
+  {
+   "line1": "Hilfe für",
+   "line2": "deine Pflanzen",
+   "t": {
+    "water": "Wasser",
+    "light": "Licht",
+    "soil": "Erde",
+    "all": "Alles in einer App",
+    "w": "Gießen",
+    "l": "Licht",
+    "r": "Umtopfen",
+    "f": "Düngen"
+   }
+  },
+  {
+   "line1": "Kenne deine",
+   "line2": "Pflanzen",
+   "t": {
+    "strong": "Starke Seite",
+    "stem": "Stiellinie",
+    "ok": "Gesunder Bereich",
+    "bal": "Wuchsbalance",
+    "range": "Typisch 0 bis 2,4 cm",
+    "v": "1,1",
+    "a": "Aus einem Foto",
+    "b": "Auf dem Handy"
+   }
+  },
+  {
+   "line1": "Grüner in",
+   "line2": "28 Tagen",
+   "t": {
+    "w": "Gießen",
+    "l": "Licht",
+    "r": "Umtopfen",
+    "b1": "2 Minuten am Tag",
+    "b1p": "3 Schritte, einer nach dem anderen",
+    "b2": "Für dich gewählt",
+    "b2p": "Schritte passend zur Pflanze"
+   }
+  },
+  {
+   "line1": "Sieh sie",
+   "line2": "wachsen",
+   "t": {
+    "n1": "Jede Woche ein neues Bild",
+    "n2": "Automatisch gerade",
+    "n3": "Bleibt auf deinem Handy"
+   }
+  },
+  {
+   "line1": "Erinnerung",
+   "line2": "ans Gießen",
+   "t": {
+    "note": "Zeit, 2 Pflanzen zu gießen",
+    "now": "jetzt",
+    "b1": "Erinnert pünktlich",
+    "b1p": "Jede Pflanze zu ihrer Zeit",
+    "b2": "Zeigt, was übrig ist",
+    "b2p": "Die Liste für heute und danach"
+   }
+  },
+  {
+   "line1": "Jedes Blatt",
+   "line2": "gemessen",
+   "t": {
+    "a": "Blattfarbe",
+    "b": "Wuchsbalance",
+    "c": "Stiellinie",
+    "av": "101",
+    "bv": "1,1"
+   }
+  },
+  {
+   "line1": "Deine Routine",
+   "line2": "zur Pflege",
+   "t": {
+    "w": "Gießen",
+    "l": "Licht",
+    "f": "Düngen",
+    "b1": "Aus deinem Foto",
+    "b1p": "Jede Woche ein neuer Fokus",
+    "b2": "Morgens und abends",
+    "b2p": "Schritt für Schritt erklärt"
+   }
+  },
+  {
+   "line1": "Ein Plan nur",
+   "line2": "für deine Pflanze",
+   "t": {
+    "s": "Starke Seite",
+    "st": "Stiellinie",
+    "f": "Dein Fokus",
+    "ft": "Blattfarbe",
+    "c": "Blatt für Blatt",
+    "ct": "Neue Blätter",
+    "n": "29. Nov. bis 27. Dez."
+   }
+  }
+ ],
+ "video": {
+  "line1": "Hilfe für",
+  "line2": "deine Pflanzen"
+ }
+}
